@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "JuntaSalud API",
-    "description": "Coleccion de pruebas para la API de Citas Medicas. Requiere que la base de datos tenga cargados los datos de prueba (ver v1-datos-prueba-citas.sql en el repositorio) antes de ejecutar estos requests.",
+    "description": "Coleccion de pruebas para la API de Citas Medicas. Requiere que la base de datos tenga cargados los datos de prueba (ver sql/v1-datos-prueba-citas.sql en el repositorio) antes de ejecutar estos requests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -154,6 +154,63 @@
               "raw": "{\n  \"fecha\": \"2026-11-16\",\n  \"hora\": \"11:00:00\",\n  \"establecimientoCod\": 1,\n  \"servicioCod\": 9999,\n  \"modalidad\": \"PRESENCIAL\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/api/citas", "host": ["{{baseUrl}}"], "path": ["api", "citas"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT-PATCH - Actualizar y Cancelar",
+      "item": [
+        {
+          "name": "14. Actualizar cita valida (200 esperado)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-09-25\",\n  \"hora\": \"09:00:00\",\n  \"nroActoMedico\": \"AM-001\",\n  \"establecimientoCod\": 2,\n  \"especialidadCod\": 1,\n  \"servicioCod\": 1,\n  \"consultorio\": \"102B\",\n  \"medico\": \"Carlos Ramirez Soto\",\n  \"modalidad\": \"PRESENCIAL\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/citas/1", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1"] }
+          }
+        },
+        {
+          "name": "15. Actualizar con regla de negocio invalida (409 esperado)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-09-26\",\n  \"hora\": \"10:00:00\",\n  \"servicioCod\": 3,\n  \"modalidad\": \"VIRTUAL\",\n  \"medioVirtual\": \"TELEFONO\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/citas/1", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1"] }
+          }
+        },
+        {
+          "name": "16. Cancelar cita (200 esperado, estado CANCELADA)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/1/cancelar", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1", "cancelar"] }
+          }
+        },
+        {
+          "name": "17. Cancelar cita ya cancelada (409 esperado)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/citas/1/cancelar", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1", "cancelar"] }
+          }
+        },
+        {
+          "name": "18. Actualizar cita cancelada (409 esperado)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-09-25\",\n  \"hora\": \"09:00:00\",\n  \"establecimientoCod\": 2,\n  \"especialidadCod\": 1,\n  \"servicioCod\": 1,\n  \"consultorio\": \"102B\",\n  \"medico\": \"Carlos Ramirez Soto\",\n  \"modalidad\": \"PRESENCIAL\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/citas/1", "host": ["{{baseUrl}}"], "path": ["api", "citas", "1"] }
           }
         }
       ]
